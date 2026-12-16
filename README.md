@@ -1,6 +1,6 @@
 # Santa's Christmas World Tour
 
-A ten-question city-finding quiz for ages 10–14. Students read a general-knowledge clue, zoom the world map, and click near the correct city. Santa moves to each correct destination.
+A ten-question city-finding quiz for ages 10–14. Students read a general-knowledge clue, zoom the world map, and click near the correct city. Santa moves to each correct destination. Choose between two levels: Level 1 shows possible destinations as map dots, while Level 2 hides all destination markers.
 
 ## Deploy with GitHub + Streamlit Community Cloud
 
@@ -16,7 +16,7 @@ No database, API keys, or secrets are needed for this single-player version.
 
 ## How it works
 - Each student plays independently in their browser session.
-- Ten small, unlabelled dots mark possible destination cities.
+- Level 1 shows ten small, unlabelled dots for the possible destination cities; Level 2 has no destination markers.
 - Students zoom in and click on the map.
 - A click within 350 km of the correct city counts as correct.
 - Correct destinations appear in Santa's stop list and route.

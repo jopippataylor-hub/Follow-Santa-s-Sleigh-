@@ -30,6 +30,7 @@ def reset():
         st.session_state.pop(k,None)
     st.rerun()
 
+if "level" not in st.session_state: st.session_state.level="Level 1 — Destinations shown"
 if "q" not in st.session_state: st.session_state.q=0
 if "stops" not in st.session_state: st.session_state.stops=[]
 if "score" not in st.session_state: st.session_state.score=0
@@ -51,7 +52,17 @@ st.markdown("""
 st.markdown('<div class="hero"><h1>🎅 Santa’s Christmas World Tour 🌍</h1><p>Answer 10 world-knowledge questions by clicking the correct city on the map. Every correct answer sends Santa to his next stop!</p></div>',unsafe_allow_html=True)
 
 if st.session_state.q == 0 and not st.session_state.stops:
-    st.info("How to play: read the clue, zoom in on the world map, then click near the city you think is correct. The blue dots show possible destinations.")
+    st.selectbox(
+        "Choose a game level",
+        ["Level 1 — Destinations shown", "Level 2 — No destination markers"],
+        key="level",
+    )
+
+if st.session_state.q == 0 and not st.session_state.stops:
+    if st.session_state.level == "Level 1 — Destinations shown":
+        st.info("How to play: read the clue, zoom in on the world map, then click near the city you think is correct. The blue dots show possible destinations.")
+    else:
+        st.info("Challenge level: read each clue, zoom in on the world map, and click near the city you think is correct. Destination cities are not marked.")
 
 if st.session_state.q >= len(QUESTIONS):
     st.balloons()
@@ -75,8 +86,9 @@ with map_col:
         name="Esri World Street Map",
         max_zoom=19,
     ).add_to(world)
-    for city in QUESTIONS:
-        folium.CircleMarker([city["lat"],city["lon"]],radius=5,color="#174c85",weight=2,fill=True,fill_color="#68b9ee",fill_opacity=.9,tooltip="Possible destination").add_to(world)
+    if st.session_state.level == "Level 1 — Destinations shown":
+        for city in QUESTIONS:
+            folium.CircleMarker([city["lat"],city["lon"]],radius=5,color="#174c85",weight=2,fill=True,fill_color="#68b9ee",fill_opacity=.9,tooltip="Possible destination").add_to(world)
     if st.session_state.stops:
         route=[(x["lat"],x["lon"]) for x in st.session_state.stops]
         folium.PolyLine(route,color="#e6a323",weight=4,opacity=.9,dash_array="8, 8").add_to(world)
@@ -118,7 +130,10 @@ with side_col:
     if st.session_state.stops:
         for n,s in enumerate(st.session_state.stops,1): st.write(f'✅ {n}. {s["city"]}, {s["country"]}')
     else: st.write("Santa is waiting at the North Pole.")
-    st.caption("Use the + and − buttons to zoom. The blue dots mark possible destination cities.")
+    if st.session_state.level == "Level 1 — Destinations shown":
+        st.caption("Use the + and − buttons to zoom. The blue dots mark possible destination cities.")
+    else:
+        st.caption("Use the + and − buttons to zoom. In this level, destination cities are not marked.")
 
 if st.session_state.feedback:
     if st.session_state.feedback_type=="success": st.success(st.session_state.feedback)
