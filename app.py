@@ -52,11 +52,14 @@ st.markdown("""
 st.markdown('<div class="hero"><h1>🎅 Santa’s Christmas World Tour 🌍</h1><p>Answer 10 world-knowledge questions by clicking the correct city on the map. Every correct answer sends Santa to his next stop!</p></div>',unsafe_allow_html=True)
 
 if st.session_state.q == 0 and not st.session_state.stops:
+    if "level_selector" not in st.session_state:
+        st.session_state.level_selector = st.session_state.level
     st.selectbox(
         "Choose a game level",
         ["Level 1 — Destinations shown", "Level 2 — No destination markers"],
-        key="level",
+        key="level_selector",
     )
+    st.session_state.level = st.session_state.level_selector
 
 if st.session_state.q == 0 and not st.session_state.stops:
     if st.session_state.level == "Level 1 — Destinations shown":
