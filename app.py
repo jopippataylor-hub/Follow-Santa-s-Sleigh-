@@ -68,7 +68,7 @@ st.markdown(f'<div class="qcard"><h3>Question {idx+1}: {q["question"]}</h3><p>Zo
 
 map_col, side_col=st.columns([3,1])
 with map_col:
-    world=folium.Map(location=[18,8],zoom_start=2,min_zoom=1,control_scale=True,tiles="CartoDB positron")
+    world=folium.Map(location=[18,8],zoom_start=2,min_zoom=1,control_scale=True,tiles="OpenStreetMap")
     for city in QUESTIONS:
         folium.CircleMarker([city["lat"],city["lon"]],radius=5,color="#174c85",weight=2,fill=True,fill_color="#68b9ee",fill_opacity=.9,tooltip="Possible destination").add_to(world)
     if st.session_state.stops:
