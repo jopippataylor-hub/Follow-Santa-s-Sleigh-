@@ -70,11 +70,10 @@ map_col, side_col=st.columns([3,1])
 with map_col:
     world=folium.Map(location=[18,8],zoom_start=2,min_zoom=1,control_scale=True,tiles=None)
     folium.TileLayer(
-        tiles="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        attr="© OpenStreetMap contributors © CARTO",
-        name="CartoDB Positron",
-        subdomains="abcd",
-        max_zoom=20,
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        attr="Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, © OpenStreetMap contributors, and the GIS User Community.",
+        name="Esri World Street Map",
+        max_zoom=19,
     ).add_to(world)
     for city in QUESTIONS:
         folium.CircleMarker([city["lat"],city["lon"]],radius=5,color="#174c85",weight=2,fill=True,fill_color="#68b9ee",fill_opacity=.9,tooltip="Possible destination").add_to(world)
